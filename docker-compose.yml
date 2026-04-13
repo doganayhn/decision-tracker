@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: decision-tracker-db
+    environment:
+      POSTGRES_DB: decision_tracker
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dogan1850
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: decision-tracker-app
+    depends_on:
+      - postgres
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/decision_tracker
+      DB_USERNAME: decision_user
+      DB_PASSWORD: dogan1850
+      JWT_SECRET: change-me-change-me-change-me-change-me-change-me
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:

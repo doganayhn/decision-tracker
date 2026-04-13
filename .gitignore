@@ -1,0 +1,30 @@
+# Maven / Java
+target/
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+# Local dependency cache
+.m2/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime files
+hs_err_pid*
+replay_pid*

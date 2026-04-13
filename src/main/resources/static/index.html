@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page-shell">
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Decision Tracker</p>
+            <h1>Turn everyday choices into useful feedback loops.</h1>
+            <p class="hero-text">
+                Capture decisions, revisit outcomes, and surface patterns in confidence, mood, and satisfaction.
+            </p>
+        </div>
+        <div class="hero-panel">
+            <div class="auth-card">
+                <div class="card-header">
+                    <h2>Welcome Back</h2>
+                    <p id="auth-subtitle">Sign in to continue tracking your decisions.</p>
+                </div>
+                <form id="auth-form" class="stack-form">
+                    <label>
+                        <span>Username</span>
+                        <input id="auth-username" name="username" type="text" maxlength="80" required>
+                    </label>
+                    <label id="email-field" class="hidden">
+                        <span>Email</span>
+                        <input id="auth-email" name="email" type="email" maxlength="120">
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input id="auth-password" name="password" type="password" minlength="8" required>
+                    </label>
+                    <button id="auth-submit" type="submit" class="button button-primary">Sign In</button>
+                </form>
+                <button id="auth-toggle" class="button button-ghost" type="button">
+                    Need an account? Register
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-shell" class="app-shell hidden">
+        <section class="topbar">
+            <div>
+                <p class="eyebrow">Workspace</p>
+                <h2 id="welcome-title">Your decision studio</h2>
+            </div>
+            <div class="topbar-actions">
+                <span id="current-user" class="status-pill"></span>
+                <button id="logout-button" class="button button-ghost" type="button">Log Out</button>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel panel-metrics">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Analytics Summary</p>
+                        <h3>Behavior at a glance</h3>
+                    </div>
+                    <button id="refresh-dashboard" class="button button-ghost" type="button">Refresh</button>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Average Satisfaction</span>
+                        <strong id="avg-satisfaction">0</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Success Rate</span>
+                        <strong id="success-rate">0%</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Confidence Correlation</span>
+                        <strong id="confidence-correlation">N/A</strong>
+                    </div>
+                </div>
+                <div class="insight-strip">
+                    <p id="insight-message">Patterns will appear here once your decisions and outcomes are loaded.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Decision Form</p>
+                        <h3 id="decision-form-title">Create a new decision</h3>
+                    </div>
+                </div>
+                <form id="decision-form" class="stack-form">
+                    <input id="decision-id" type="hidden">
+                    <label>
+                        <span>Title</span>
+                        <input id="decision-title" maxlength="150" required>
+                    </label>
+                    <label>
+                        <span>Description</span>
+                        <textarea id="decision-description" maxlength="2000" rows="3" required></textarea>
+                    </label>
+                    <div class="two-column">
+                        <label>
+                            <span>Decision Type</span>
+                            <select id="decision-type" required></select>
+                        </label>
+                        <label>
+                            <span>Mood</span>
+                            <select id="decision-mood" required></select>
+                        </label>
+                    </div>
+                    <label>
+                        <span>Expected Outcome</span>
+                        <textarea id="decision-expected-outcome" maxlength="1000" rows="2" required></textarea>
+                    </label>
+                    <label>
+                        <span>Confidence Score</span>
+                        <input id="decision-confidence" type="range" min="0" max="100" value="50">
+                        <div class="range-value">
+                            <strong id="decision-confidence-value">50</strong>
+                            <span>out of 100</span>
+                        </div>
+                    </label>
+                    <div class="form-actions">
+                        <button type="submit" class="button button-primary">Save Decision</button>
+                        <button id="decision-reset" type="button" class="button button-ghost">Clear</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel decisions-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Decision Feed</p>
+                        <h3>Your recent decisions</h3>
+                    </div>
+                </div>
+                <div id="decision-list" class="decision-list"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Outcome Tracker</p>
+                        <h3>Close the feedback loop</h3>
+                    </div>
+                </div>
+                <form id="outcome-form" class="stack-form">
+                    <label>
+                        <span>Decision</span>
+                        <select id="outcome-decision-id" required></select>
+                    </label>
+                    <label>
+                        <span>Actual Outcome</span>
+                        <textarea id="outcome-actual" maxlength="2000" rows="3" required></textarea>
+                    </label>
+                    <label>
+                        <span>Satisfaction Score</span>
+                        <input id="outcome-satisfaction" type="range" min="0" max="100" value="60">
+                        <div class="range-value">
+                            <strong id="outcome-satisfaction-value">60</strong>
+                            <span>out of 100</span>
+                        </div>
+                    </label>
+                    <label>
+                        <span>Notes</span>
+                        <textarea id="outcome-notes" maxlength="2000" rows="3"></textarea>
+                    </label>
+                    <button type="submit" class="button button-primary">Save Outcome</button>
+                </form>
+            </article>
+        </section>
+
+        <section class="analytics-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">By Decision Type</p>
+                        <h3>Where your choices perform best</h3>
+                    </div>
+                </div>
+                <div id="decision-type-breakdown" class="analytics-list"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Mood Patterns</p>
+                        <h3>How emotional state shapes results</h3>
+                    </div>
+                </div>
+                <div id="mood-patterns" class="analytics-list"></div>
+            </article>
+        </section>
+    </main>
+    <div id="toast" class="toast hidden"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
